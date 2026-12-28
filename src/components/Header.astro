@@ -1,0 +1,56 @@
+---
+import { nav, site } from '../data/site';
+---
+<header>
+  <div class="wrap bar">
+    <a class="name" href="/">Aditya Rane</a>
+    <nav aria-label="Main" class="wide">{nav.map((n) => <a href={`/${n.href}`}>{n.label}</a>)}</nav>
+    <a class="resume" href={site.resume}>Résumé</a>
+    <details>
+      <summary>Menu</summary>
+      <nav aria-label="Main">{nav.map((n) => <a href={`/${n.href}`}>{n.label}</a>)}</nav>
+    </details>
+  </div>
+</header>
+<script>
+  const menu = document.querySelector('details')!;
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (menu.open && (!menu.contains(t) || t.closest('a'))) menu.open = false;
+  });
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.wide a')];
+  const watch = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const link = links.find((a) => a.hash === `#${entry.target.id}`);
+        if (entry.isIntersecting) link?.setAttribute('aria-current', 'true');
+        else link?.removeAttribute('aria-current');
+      }
+    },
+    { root: document, rootMargin: '-45% 0px -54% 0px' },
+  );
+  links.forEach((a) => {
+    const target = document.querySelector(a.hash);
+    if (target) watch.observe(target);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.open) { menu.open = false; menu.querySelector('summary')!.focus(); }
+  });
+</script>
+<style>
+  header { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 1px solid var(--border); }
+  .bar { display: flex; align-items: center; min-height: 4.5rem; }
+  a, summary { color: var(--navy); font-weight: 500; text-decoration: none; display: flex; align-items: center; min-height: 2.75rem; transition: color var(--fast); }
+  a:hover, summary:hover { color: var(--blue); }
+  a:active { color: var(--navy); }
+  .wide [aria-current] { color: var(--blue); }
+  .name { font-weight: 700; margin-right: auto; }
+  .wide { display: flex; gap: var(--s4); }
+  .resume { color: var(--blue); margin-left: var(--s5); }
+  .resume:hover { color: var(--navy); }
+  details { display: none; position: relative; margin-left: var(--s3); }
+  summary { list-style: none; cursor: pointer; }
+  summary::-webkit-details-marker { display: none; }
+  details nav { position: absolute; right: 0; top: calc(100% + var(--s1)); width: 14rem; padding: var(--s1) var(--s2); background: var(--white); border: 1px solid var(--border); border-radius: var(--r-card); }
+  @media (max-width: 56rem) { .wide { display: none; } details { display: block; } .resume { margin-left: 0; } }
+</style>

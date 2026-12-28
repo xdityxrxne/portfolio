@@ -1,0 +1,56 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/aditya-rane.jpg';
+import { credentials, site } from '../data/site';
+import Curve from './Curve.astro';
+---
+<section class="hero">
+  <div class="plot"><Curve animate /></div>
+  <div class="wrap grid">
+    <div class="copy">
+      <p class="role">{site.role}</p>
+      <h1>I build models that show brands who to win, who to keep and what to spend.</h1>
+      <p class="lead">I’m Aditya Rane, a Senior Analyst in Advanced Analytics at MiQ, a programmatic advertising company. I take data science from raw transactions to tools that sales and marketing teams use to decide.</p>
+      <div class="actions">
+        <a class="button primary" href="#work">See my work</a>
+        <a class="button" href={site.resume}>View résumé</a>
+        {site.email ? <a class="text-link" href={`mailto:${site.email}`}>Email me</a> : <a class="text-link" href={site.linkedin}>Message me on LinkedIn</a>}
+      </div>
+      <ul>{credentials.map((c) => <li><strong>{c.name}</strong><span class="caption">{c.detail}</span></li>)}</ul>
+    </div>
+    <figure>
+      <Image src={portrait} alt="Portrait of Aditya Rane." width={352} height={352} loading="eager" />
+      <figcaption class="caption">MiQ Gamechanger Award 2025</figcaption>
+    </figure>
+  </div>
+</section>
+<style>
+  .hero { position: relative; overflow: hidden; }
+  .grid { position: relative; padding-block: var(--s5); align-items: end; }
+  .plot { position: absolute; left: calc(50% + 3rem); right: 0; top: var(--s7); bottom: 0; }
+  .plot :global(.curve) { height: 100%; }
+  .copy { grid-column: 1 / 9; }
+  .role { color: var(--cyan-text); font-weight: 500; margin-bottom: var(--s2); }
+  .lead { max-width: 60ch; margin-block: var(--s3) var(--s4); }
+  .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+  .actions .button + .button { margin-left: calc(-1 * var(--s1)); }
+  ul { display: grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: var(--s2) var(--s5); width: fit-content; margin-top: var(--s3); padding-top: var(--s2); border-top: 1px solid var(--border); }
+  strong, li .caption { display: block; line-height: 1.4; }
+  figure { grid-column: 10 / 13; justify-self: end; width: 12.5rem; }
+  figure :global(img) { width: 100%; height: auto; border-radius: var(--r-card); border: 1px solid var(--border); }
+  figcaption { margin-top: var(--s1); }
+  @media (max-width: 60rem) {
+    .grid { padding-block: var(--s5) 0; align-items: end; }
+    .copy, figure { grid-column: 1 / -1; }
+    .plot { left: 0; top: auto; height: 15rem; }
+    figure { width: 8rem; margin-top: var(--s7); margin-bottom: var(--s3); }
+    figcaption { text-wrap: balance; }
+  }
+  @media (max-width: 30rem) {
+    .actions { gap: var(--s1) var(--s2); }
+    .actions .button { flex: 1; }
+    .actions .button + .button { margin-left: 0; }
+    .actions .text-link { flex-basis: 100%; }
+    ul { grid-template-columns: 1fr; width: auto; margin-top: var(--s2); }
+  }
+</style>

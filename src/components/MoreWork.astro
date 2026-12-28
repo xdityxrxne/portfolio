@@ -1,0 +1,24 @@
+---
+import { moreProjects } from '../data/site';
+---
+<section class="section pale" id="more-work">
+  <div class="wrap">
+    <h2>More projects</h2>
+    <ul class="grid">
+      {moreProjects.map((p) => (
+        <li>
+          <h3>{p.title}</h3>
+          <p>{p.text}</p>
+          <p class="caption meta"><span>{p.tags}</span>{p.href && <a class="text-link" href={p.href}>View code<span class="visually-hidden"> for {p.title}</span></a>}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  ul { row-gap: var(--s5); }
+  li { grid-column: span 6; border-top: 1px solid var(--border); padding-top: var(--s3); padding-right: var(--s4); }
+  h3 { font-size: var(--title-s); margin-bottom: var(--s1); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s3); min-height: 3rem; margin-top: var(--s1); }
+  @media (max-width: 48rem) { ul { row-gap: var(--s4); } li { grid-column: 1 / -1; padding-right: 0; } }
+</style>

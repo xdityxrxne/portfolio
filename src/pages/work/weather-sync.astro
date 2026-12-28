@@ -1,0 +1,30 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import WeatherMap from '../../components/WeatherMap.astro';
+import { links } from '../../data/site';
+---
+<CaseStudy
+  slug="weather-sync"
+  facts={[['Role', 'Built the targeting'], ['Context', 'Advertising product at MiQ'], ['Tools', 'PySpark, AWS, Databricks, weather APIs'], ['Status', 'Live, with a published case study']]}
+  steps={['Live weather', 'Trigger rules', 'Matching postcodes', 'The right ad']}
+  stepsLabel="From live weather to the right ad"
+>
+  <Fragment slot="story">
+    <div>
+      <h2>The decision</h2>
+      <p>Which ad should run in which postcode right now? A barbecue ad belongs on a warm afternoon, not a wet one.</p>
+    </div>
+    <div>
+      <h2>What I built</h2>
+      <p>Postcode-level targeting that re-reads the weather every three hours and updates where each ad runs.</p>
+      <p>On a connected TV campaign for a home accessories brand, website traffic rose 86.5% and viewers finished 95.9% of the video ads.</p>
+      <p><a href={links.weather}>Read the published case study</a></p>
+    </div>
+  </Fragment>
+  <WeatherMap slot="demo" />
+  <Fragment slot="notes">
+    <div><h2>How it was measured</h2><p>By website traffic and video completion over the campaign, as reported in the published case study.</p></div>
+    <div><h2>Limits</h2><p>Traffic rose during the campaign, but it had no published control group. Other causes can’t be ruled out.</p></div>
+    <div><h2>What I’d do next</h2><p>Hold back some postcodes at random, to measure how much of the lift the weather trigger causes.</p></div>
+  </Fragment>
+</CaseStudy>

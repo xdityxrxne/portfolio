@@ -1,0 +1,43 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import DemoLabel from '../../components/DemoLabel.astro';
+import GateTable from '../../components/GateTable.astro';
+import SegmentBench from '../../components/SegmentBench.astro';
+import { links } from '../../data/site';
+---
+<CaseStudy
+  slug="audience-segmentation"
+  facts={[['Role', 'Built the pipeline'], ['Context', 'Commerce data at MiQ'], ['Tools', 'Databricks, K-means, GMM, LLMs'], ['Status', 'Delivered, with a published series']]}
+  steps={['Transactions', 'Nine behaviours', 'Clusters that exist', 'Names from an LLM', 'Postal districts']}
+  stepsLabel="From transactions to postal districts"
+>
+  <Fragment slot="story">
+    <div>
+      <h2>The decision</h2>
+      <p>Who are a brand’s customers, and what should it say to each group? Recency, frequency and spend can’t answer that. Two shoppers with the same scores can behave in opposite ways.</p>
+    </div>
+    <div>
+      <h2>What I built</h2>
+      <p>A pipeline that describes each shopper through five lenses, checks that clusters exist, and picks the model whose segments differ enough to act on. A new brand is a new run, not a new notebook.</p>
+      <p><a href={links.guide}>Read the four-post series on how it works</a></p>
+    </div>
+  </Fragment>
+  <Fragment slot="demo">
+    <SegmentBench />
+    <div class="gates-block">
+      <h3>How the pipeline prepares each feature</h3>
+      <DemoLabel />
+      <GateTable />
+    </div>
+  </Fragment>
+  <Fragment slot="notes">
+    <div><h2>How it was checked</h2><p>Three tests confirm the data can be clustered at all. Then every pair of segments must differ on at least two behaviours.</p></div>
+    <div><h2>Limits</h2><p>It’s a snapshot. Shoppers move between segments over time, and this version doesn’t track that.</p></div>
+    <div><h2>What I’d do next</h2><p>Track movement between segments across time windows, and add HDBSCAN as a third candidate model.</p></div>
+  </Fragment>
+</CaseStudy>
+<style>
+  .gates-block { margin-top: var(--s7); }
+  .gates-block h3 { margin-bottom: var(--s1); }
+  .gates-block :global(.gates) { margin-top: var(--s3); }
+</style>

@@ -1,0 +1,27 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import ProspectRanker from '../../components/ProspectRanker.astro';
+---
+<CaseStudy
+  slug="sales-intelligence"
+  facts={[['Role', 'Designed and built it myself'], ['Context', 'Internal tool at MiQ'], ['Method', 'Weighted scoring'], ['Status', 'Launched']]}
+  steps={['Advertiser signals', 'Weighted score', 'Ranked list', 'First calls']}
+  stepsLabel="From advertiser signals to first calls"
+>
+  <Fragment slot="story">
+    <div>
+      <h2>The decision</h2>
+      <p>A sales team can’t call every advertiser in the market. Each quarter, someone has to decide who gets the first call.</p>
+    </div>
+    <div>
+      <h2>What I built</h2>
+      <p>A tool that scores prospective advertisers and returns one ranked list. The team opens it, sees who to approach first, and can see why.</p>
+    </div>
+  </Fragment>
+  <ProspectRanker slot="demo" />
+  <Fragment slot="notes">
+    <div><h2>Why a score you can read</h2><p>A ranking nobody can question is hard to trust. With weighted scoring, every position traces back to the signals behind it.</p></div>
+    <div><h2>Limits</h2><p>The weights are a judgement about what matters now. They need revisiting as priorities change.</p></div>
+    <div><h2>Planned next</h2><p>Flagging existing advertisers who may be at risk of leaving. This isn’t part of the live tool yet.</p></div>
+  </Fragment>
+</CaseStudy>

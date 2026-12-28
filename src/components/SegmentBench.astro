@@ -1,0 +1,81 @@
+---
+/** Interactive figure: real k-means on simulated shoppers. Logic in src/scripts/bench.ts. */
+---
+<figure class="bench" id="bench">
+  <figcaption>
+    <strong>Try it.</strong> K-means is running live on 600 simulated shoppers of five planted types. RFM knows only how recently, how often and how much each one buys. The five lenses add loyalty, change over time, basket size and channel.
+  </figcaption>
+
+  <div class="controls">
+    <fieldset>
+      <legend class="visually-hidden">What the model sees</legend>
+      <label><input type="radio" name="mode" value="rfm" /><span>RFM only</span></label>
+      <label><input type="radio" name="mode" value="lenses" checked /><span>Five lenses</span></label>
+    </fieldset>
+    <div class="stepper" role="group" aria-label="Number of groups">
+      <button type="button" data-step="-1" aria-label="Fewer groups">−</button>
+      <output id="k-value">5 groups</output>
+      <button type="button" data-step="1" aria-label="More groups">+</button>
+    </div>
+  </div>
+
+  <div class="plot">
+    <canvas role="img" aria-label="Scatter plot of 600 simulated shoppers coloured by the group k-means put them in. The groups are listed below."></canvas>
+    <p class="axis caption" data-axis aria-hidden="true"></p>
+    <noscript><p class="caption off">This figure needs JavaScript. With five groups, the five-lens features find far more of the planted shopper types than RFM does.</p></noscript>
+  </div>
+
+  <div class="scores" aria-live="polite">
+    <dl>
+      <div><dt>Silhouette score</dt><dd data-silhouette>&nbsp;</dd></div>
+      <div><dt>True types recovered</dt><dd data-recovered>&nbsp;</dd></div>
+    </dl>
+    <p data-verdict>&nbsp;</p>
+  </div>
+  <ol class="segments caption" aria-label="Groups found"></ol>
+</figure>
+
+<script>
+  import '../scripts/bench';
+</script>
+
+<style>
+  .bench { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); grid-template-rows: auto auto auto 1fr; gap: var(--s3) var(--s5); min-width: 0; }
+  figcaption, .controls { grid-column: 1 / -1; }
+  .controls { display: flex; flex-wrap: wrap; gap: var(--s2); }
+  fieldset { border: 1px solid var(--border); border-radius: var(--r-control); padding: 0; display: flex; overflow: hidden; background: var(--white); }
+  label { position: relative; cursor: pointer; }
+  label input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; margin: 0; }
+  label span { display: flex; align-items: center; min-height: 2.875rem; padding-inline: var(--s3); font-weight: 500; line-height: 1; color: var(--navy); white-space: nowrap; transition: color var(--fast), background-color var(--fast); }
+  label:hover span { color: var(--blue); }
+  label:active span { background: var(--pale); }
+  label input:checked + span { background: var(--blue); color: var(--white); }
+  fieldset:has(:focus-visible) { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .stepper { display: flex; align-items: center; color: var(--navy); background: var(--white); border: 1px solid var(--border); border-radius: var(--r-control); }
+  .stepper button { width: 2.875rem; min-height: 2.875rem; border: 0; border-radius: var(--r-control); background: none; font-size: var(--title-s); line-height: 1; cursor: pointer; transition: color var(--fast), background-color var(--fast); }
+  .stepper button:hover:not(:disabled) { color: var(--blue); }
+  .stepper button:active:not(:disabled) { background: var(--pale); }
+  .stepper button:disabled { color: var(--border); cursor: not-allowed; }
+  .stepper output { min-width: 5rem; text-align: center; font-weight: 500; white-space: nowrap; font-variant-numeric: tabular-nums; }
+  .plot { position: relative; grid-row: span 2; background: var(--white); border: 1px solid var(--border); border-radius: var(--r-card); overflow: hidden; aspect-ratio: 3 / 2; }
+  .plot canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .axis { position: absolute; left: var(--s3); bottom: var(--s1); }
+  .off { padding: var(--s3); }
+  .scores { display: grid; gap: var(--s2); min-height: 9.5rem; align-content: start; }
+  dl { display: flex; gap: var(--s4); }
+  dt { font-size: var(--caption); line-height: 1.4; }
+  dd { color: var(--navy); margin: 0; font-size: var(--title); font-weight: 700; line-height: 1.2; font-variant-numeric: tabular-nums; }
+  .segments { min-height: 12.5rem; }
+  .segments :global(li) { display: flex; gap: var(--s1); align-items: center; padding-block: 0.375rem; border-top: 1px solid var(--border); }
+  .segments :global(i) { flex: none; display: grid; place-items: center; width: 1.5rem; height: 1.5rem; border-radius: 50%; font: 700 var(--caption) / 1 var(--font); }
+  .segments :global(b) { margin-left: auto; font-weight: 400; color: var(--slate); font-variant-numeric: tabular-nums; }
+  @media (max-width: 60rem) { .bench { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; } .plot { grid-row: auto; } }
+  @media (max-width: 40rem) {
+    .plot { aspect-ratio: 1; }
+    .controls { gap: var(--s1); flex-wrap: nowrap; }
+    label span { padding-inline: 0.5rem; }
+    .stepper button { width: 2.75rem; }
+    .stepper output { min-width: 4.25rem; }
+  }
+  @media (max-width: 23rem) { .controls { flex-wrap: wrap; } }
+</style>

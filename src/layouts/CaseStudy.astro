@@ -1,0 +1,94 @@
+---
+import Base from './Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Curve from '../components/Curve.astro';
+import DemoLabel from '../components/DemoLabel.astro';
+import { projects } from '../data/site';
+
+interface Props { slug: string; facts: [string, string][]; steps: string[]; stepsLabel: string }
+const { slug, facts, steps, stepsLabel } = Astro.props;
+const at = projects.findIndex((p) => p.slug === slug);
+const project = projects[at];
+const next = projects[(at + 1) % projects.length];
+---
+<Base title={`${project.title}, Aditya Rane`} description={project.summary}>
+  <Header />
+  <main id="main" tabindex="-1">
+    <section class="top">
+      <div class="plot"><Curve at={0.3 + at * 0.1} /></div>
+      <div class="wrap grid">
+        <div class="copy">
+          <a class="text-link" href="/#work">All projects</a>
+          <h1>{project.title}</h1>
+          <p>{project.summary}</p>
+          <a class="button primary" href="#demo">Try the demo</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="wrap"><dl class="grid">{facts.map(([k, v]) => <div><dt class="caption">{k}</dt><dd>{v.split(' ').map((w) => <><span class="word">{w}</span>{' '}</>)}</dd></div>)}</dl></div>
+
+    <section class="section"><div class="wrap">
+      <div class="story"><slot name="story" /></div>
+      <h2 class="visually-hidden">How it works, step by step</h2>
+      <ol aria-label={stepsLabel}>{steps.map((s) => <li>{s}</li>)}</ol>
+    </div></section>
+
+    <section class="section pale" id="demo">
+      <div class="wrap">
+        <h2>Try the demo</h2>
+        <DemoLabel />
+        <div class="demo"><slot name="demo" /></div>
+      </div>
+    </section>
+
+    <section class="section"><div class="wrap notes"><slot name="notes" /></div></section>
+
+    <section class="next"><div class="wrap"><p class="caption">Next project</p><h2><a class="text-link" href={`/work/${next.slug}/`}>{next.title}</a></h2></div></section>
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  main:focus { outline: 0; }
+  .top { position: relative; overflow: hidden; }
+  .top .grid { position: relative; padding-block: var(--s5) var(--s6); }
+  .copy { grid-column: 1 / 9; }
+  .plot { position: absolute; left: calc(50% + 11rem); right: 0; top: var(--s6); bottom: 0; }
+  .plot :global(.curve) { height: 100%; }
+  h1 { margin-block: var(--s2) var(--s3); }
+  .copy > p { margin-bottom: var(--s4); }
+  dl { row-gap: var(--s3); border-block: 1px solid var(--border); padding-block: var(--s3); }
+  dl > div { grid-column: span 3; padding-right: var(--s2); }
+  .word { white-space: nowrap; }
+  dt { color: var(--cyan-text); font-weight: 500; }
+  dd { margin: 0; color: var(--navy); font-weight: 500; line-height: 1.4; text-wrap: balance; }
+  .story { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s4) var(--s5); }
+  .story :global(h2), .notes :global(h2) { font-size: var(--title); line-height: 1.15; margin-bottom: var(--s2); }
+  .story :global(p + p) { margin-top: var(--s2); }
+  .story :global(a) { font-weight: 500; }
+  ol { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin-top: var(--s7); }
+  ol li { position: relative; padding: var(--s3) var(--s3) 0 0; color: var(--navy); font-weight: 500; line-height: 1.4; text-wrap: balance; border-top: 2px solid var(--blue); }
+  ol li:last-child { border-top-color: transparent; }
+  ol li::before { content: ''; position: absolute; left: 0; top: -0.5625rem; width: 1rem; height: 1rem; border-radius: 50%; background: var(--white); border: 2px solid var(--blue); }
+  ol li:last-child::before { background: var(--blue); }
+  #demo h2 { margin-bottom: var(--s1); }
+  .demo { margin-top: var(--s4); }
+  .notes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4) var(--s5); }
+  .next { border-top: 1px solid var(--border); padding-block: var(--s5); }
+  .next h2 { font-size: var(--title); line-height: 1.2; }
+  .next .text-link { display: inline-block; min-height: 0; padding-block: var(--s1); font-weight: 700; }
+  @media (max-width: 60rem) {
+    .copy { grid-column: 1 / -1; }
+    .top .grid { padding-bottom: 9rem; }
+    .plot { left: 0; top: auto; height: 7rem; }
+    dl > div { grid-column: span 6; }
+    .story, .notes { grid-template-columns: minmax(0, 1fr); }
+    ol { grid-auto-flow: row; margin-top: var(--s5); }
+    ol li, ol li:last-child { border-top: 0; padding: 0 0 var(--s3) var(--s5); }
+    ol li:last-child { padding-bottom: 0; }
+    ol li::before { left: 0; top: 0.25rem; z-index: 1; }
+    ol li:not(:last-child)::after { content: ''; position: absolute; left: 0.4375rem; top: 0.75rem; bottom: -0.75rem; width: 2px; background: var(--blue); }
+  }
+</style>

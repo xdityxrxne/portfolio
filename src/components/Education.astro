@@ -1,0 +1,28 @@
+---
+import { education } from '../data/site';
+---
+<section class="section pale" id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <ul class="grid">
+      {education.map((e) => (
+        <li>
+          <p class="figure"><strong>{e.figure}</strong> {e.label}</p>
+          <h3>{e.name}</h3>
+          <p>{e.detail}</p>
+          <p class="caption">{e.dates}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  ul { row-gap: var(--s5); }
+  li { grid-column: span 6; padding-right: var(--s4); }
+  .figure { max-width: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s1); padding-bottom: var(--s2); margin-bottom: var(--s3); border-bottom: 1px solid var(--border); }
+  .figure strong { font-size: var(--section); line-height: 1.1; letter-spacing: -0.02em; }
+  h3 { font-size: var(--title-s); line-height: 1.2; }
+  h3 + p { margin-top: var(--s1); }
+  .caption { margin-top: var(--s1); }
+  @media (max-width: 48rem) { li { grid-column: 1 / -1; padding-right: 0; } }
+</style>

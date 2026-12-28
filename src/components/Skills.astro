@@ -1,0 +1,17 @@
+---
+import { toolkit } from '../data/site';
+---
+<section class="section" id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <dl class="grid">{toolkit.map((t) => <div><dt>{t.group}</dt><dd>{t.items}</dd></div>)}</dl>
+  </div>
+</section>
+<style>
+  dl { row-gap: var(--s4); }
+  dl > div { grid-column: span 3; border-top: 1px solid var(--border); padding-top: var(--s2); }
+  dt { font-weight: 700; color: var(--navy); margin-bottom: var(--s1); }
+  dd { margin: 0; }
+  @media (max-width: 60rem) { dl > div { grid-column: span 6; } }
+  @media (max-width: 40rem) { dl > div { grid-column: 1 / -1; } }
+</style>

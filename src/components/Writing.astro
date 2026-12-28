@@ -1,0 +1,28 @@
+---
+import { writing } from '../data/site';
+---
+<section class="section" id="writing">
+  <div class="wrap">
+    <h2>Writing</h2>
+    <ul>
+      {writing.map((w) => (
+        <li class="grid">
+          <h3><a class="text-link" href={w.href}>{w.title}</a></h3>
+          <p>{w.note}</p>
+          <p class="caption">{w.where}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+<style>
+  li { align-items: baseline; border-top: 1px solid var(--border); padding-block: var(--s2); }
+  h3 { grid-column: 1 / 6; font-size: var(--body); line-height: 1.4; letter-spacing: 0; }
+  li:first-child h3 { font-size: var(--title); line-height: 1.2; letter-spacing: -0.02em; }
+  li:first-child { padding-block: var(--s3); }
+  .text-link { display: inline-block; min-height: 0; padding-block: var(--s1); font-weight: 700; }
+  p { grid-column: 6 / 11; }
+  .caption { grid-column: 11 / 13; text-align: right; text-wrap: balance; }
+  @media (max-width: 60rem) { h3 { grid-column: 1 / 6; } p { grid-column: 6 / 13; } .caption { text-align: left; } }
+  @media (max-width: 48rem) { h3, p, .caption { grid-column: 1 / -1; } .caption { margin-top: var(--s1); } }
+</style>

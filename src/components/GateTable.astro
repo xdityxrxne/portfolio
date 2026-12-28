@@ -1,0 +1,59 @@
+---
+/** The preprocessing gates, evaluated at build time on the hero's simulated shoppers. */
+import { FEATURES, generateShoppers, preprocess } from '../lib/segments';
+const { report } = preprocess(generateShoppers().rows);
+const outcome = (r: (typeof report)[number]) => {
+  if (r.dropped) return 'Drop';
+  if (r.winsorised && r.logged) return 'Cap, then log';
+  if (r.winsorised) return 'Cap';
+  if (r.logged) return 'Log';
+  return 'Leave alone';
+};
+---
+<div class="gates">
+<div>
+  <table>
+    <caption class="visually-hidden">Preprocessing decision for each feature</caption>
+    <thead>
+      <tr><th scope="col">Lens</th><th scope="col">Feature</th><th scope="col" class="n">Excess kurtosis</th><th scope="col" class="n">Skew after capping</th><th scope="col">Decision</th></tr>
+    </thead>
+    <tbody>
+      {FEATURES.map((f, i) => {
+        const r = report[i];
+        const first = i === 0 || FEATURES[i - 1].lens !== f.lens;
+        return (
+          <tr class:list={{ first, dropped: r.dropped }}>
+            <td class="lens">{first ? f.lens : <span class="visually-hidden">{f.lens}</span>}</td>
+            <th scope="row">{f.label}</th>
+            <td class="n"><span class:list={{ fired: r.winsorised }}>{r.kurtosis.toFixed(1).replace('-', '−')}</span></td>
+            <td class="n">{r.canLog ? <span class:list={{ fired: r.logged }}>{r.skew.toFixed(2).replace('-', '−')}</span> : 'Can go negative'}</td>
+            <td>{outcome(r)}</td>
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+</div>
+<p class="note caption">Each transform has to earn its place. Extreme values are capped only when excess kurtosis passes 3. A log is applied only when skew passes 1.5 and the feature can’t go negative. Total spend is dropped because frequency and basket size already carry it. Values come from the synthetic shoppers above.</p>
+</div>
+
+<style>
+  table { width: 100%; border-collapse: collapse; line-height: 1.4; background: var(--white); }
+  .gates > div { border: 1px solid var(--border); border-radius: var(--r-card); overflow: hidden; }
+  th, td { text-align: left; font-weight: 400; padding: 0.75rem var(--s3); vertical-align: baseline; }
+  thead th { font-size: var(--caption); border-bottom: 1px solid var(--border); }
+  tbody th { font-weight: 500; color: var(--navy); }
+  .first > * { border-top: 1px solid var(--border); }
+  tbody tr:first-child > * { border-top: 0; }
+  .n { text-align: right; font-variant-numeric: tabular-nums; }
+  .fired { font-weight: 700; color: var(--blue); }
+  .dropped th { text-decoration: line-through; font-weight: 400; color: var(--slate); }
+  .note { margin-top: var(--s2); max-width: 65ch; }
+  @media (max-width: 48rem) {
+    table { font-size: var(--caption); }
+    th:first-child:not([scope='row']), .lens { display: none; }
+    th, td { padding: var(--s1); }
+    th:nth-child(2), tbody th { padding-left: var(--s2); }
+    thead th { line-height: 1.2; vertical-align: bottom; }
+  }
+</style>

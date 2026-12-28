@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { DEMO_LABEL, type Project } from '../data/site';
+interface Props { project: Project; shot?: ImageMetadata }
+const { project: p, shot } = Astro.props;
+const href = `/work/${p.slug}/`;
+---
+<article class="grid">
+  <div class="media">
+    <div class="frame">{shot && <Image src={shot} alt={p.alt} quality={92} widths={[480, 760, 1140, 1800]} sizes="(max-width: 56rem) 94vw, 676px" loading="lazy" />}</div>
+    <p class="caption">{DEMO_LABEL}</p>
+  </div>
+  <div class="text">
+    <h3>{p.title}</h3>
+    <p>{p.summary}</p>
+    <ul class="caption">{p.tags.map((t) => <li>{t}</li>)}</ul>
+    <div class="actions">
+      <a class="button primary cover" href={href}>View case study<span class="visually-hidden">: {p.title}</span></a>
+      <a class="button demo" href={`${href}#demo`}>Try the demo<span class="visually-hidden">: {p.title}</span></a>
+    </div>
+  </div>
+</article>
+<style>
+  article { position: relative; border: 1px solid var(--border); border-radius: var(--r-card); overflow: hidden; transition: border-color var(--fast); }
+  article:hover { border-color: var(--blue); }
+  .media { grid-column: 1 / 8; background: var(--pale); border-right: 1px solid var(--border); }
+  .frame { aspect-ratio: 3 / 2; overflow: hidden; }
+  .frame :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform var(--slow); }
+  article:hover .frame :global(img) { transform: scale(1.02); }
+  .media .caption { position: relative; padding: var(--s2) var(--s3); max-width: none; border-top: 1px solid var(--border); background: var(--white); }
+  .text { grid-column: 8 / 13; align-self: center; padding: var(--s4) var(--s5) var(--s4) var(--s3); }
+  h3 + p { margin-top: var(--s2); }
+  ul { display: flex; flex-wrap: wrap; gap: 0 var(--s2); margin-top: var(--s2); color: var(--cyan-text); font-weight: 500; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--s2); margin-top: var(--s4); }
+  .cover::after { content: ''; position: absolute; inset: 0; }
+  .demo { position: relative; z-index: 1; }
+  @media (max-width: 56rem) {
+    .media, .text { grid-column: 1 / -1; }
+    .media { border-right: 0; border-bottom: 1px solid var(--border); }
+    .media .caption { padding-inline: var(--s2); }
+    .text { padding: var(--s3) var(--s2); }
+    .actions { margin-top: var(--s3); }
+    .actions { gap: var(--s1); }
+    .actions .button { flex: 1; padding-inline: var(--s1); }
+  }
+</style>

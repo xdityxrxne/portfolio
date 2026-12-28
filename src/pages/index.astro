@@ -1,0 +1,34 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Results from '../components/Results.astro';
+import FeaturedWork from '../components/FeaturedWork.astro';
+import MoreWork from '../components/MoreWork.astro';
+import Education from '../components/Education.astro';
+import Experience from '../components/Experience.astro';
+import Skills from '../components/Skills.astro';
+import Research from '../components/Research.astro';
+import Writing from '../components/Writing.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+---
+<Base>
+  <Header />
+  <main id="main" tabindex="-1">
+    <Hero />
+    <Results />
+    <FeaturedWork />
+    <MoreWork />
+    <Experience />
+    <Education />
+    <Skills />
+    <Research />
+    <Writing />
+    <Contact />
+  </main>
+  <Footer />
+</Base>
+<style>
+  main:focus { outline: 0; }
+</style>

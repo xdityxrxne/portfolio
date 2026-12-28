@@ -1,0 +1,111 @@
+---
+/** Prospect ranking prototype. Advertisers, signals and scores are invented. */
+import { PROSPECTS, SIGNALS, rankProspects } from '../lib/prospects';
+const START = [50, 50, 50];
+const CALLS = 5;
+const ranked = rankProspects(START);
+const order = ranked.map((r) => r.index);
+---
+<figure id="prospects">
+  <div class="layout">
+    <fieldset>
+      <legend>What matters most this quarter?</legend>
+      {SIGNALS.map((s, i) => (
+        <div class="signal">
+          <label for={`signal-${s.key}`}><span class={`key s${i}`}></span>{s.label}</label>
+          <input id={`signal-${s.key}`} type="range" min="0" max="100" step="10" value={START[i]} data-signal={i} />
+        </div>
+      ))}
+      <button type="button" class="button" data-reset>Weigh all equally</button>
+      <p class="caption">The team has time for {CALLS} calls. Everyone below the line waits.</p>
+    </fieldset>
+    <ol style={`--rows:${PROSPECTS.length}`}>
+      {PROSPECTS.map((p, i) => {
+        const at = order.indexOf(i);
+        const r = ranked[at];
+        return (
+          <li data-index={i} style={`--at:${at};order:${at}`} class:list={{ call: at < CALLS, first: at === 0 }}>
+            <span class="rank">{at + 1}</span>
+            <span class="name">{p.name}</span>
+            <span class="bar" aria-hidden="true">{r.parts.map((v, s) => <i class={`s${s}`} style={`width:${v.toFixed(1)}%`}></i>)}</span>
+            <span class="score"><span class="visually-hidden">Score </span><b>{Math.round(r.score)}</b></span>
+          </li>
+        );
+      })}
+    </ol>
+  </div>
+  <p class="visually-hidden" role="status" data-status></p>
+</figure>
+
+<script>
+  import { PROSPECTS, rankProspects } from '../lib/prospects';
+  const CALLS = 5;
+  const fig = document.getElementById('prospects')!;
+  const inputs = [...fig.querySelectorAll<HTMLInputElement>('[data-signal]')];
+  const list = fig.querySelector('ol')!;
+  const rows = [...fig.querySelectorAll<HTMLElement>('[data-index]')];
+  const status = fig.querySelector<HTMLElement>('[data-status]')!;
+  let timer = 0;
+
+  const show = () => {
+    const ranked = rankProspects(inputs.map((i) => Number(i.value)));
+    ranked.forEach((r, at) => {
+      const row = rows[r.index];
+      row.style.setProperty('--at', String(at));
+      row.classList.toggle('call', at < CALLS);
+      row.classList.toggle('first', at === 0);
+      row.querySelector('.rank')!.textContent = String(at + 1);
+      row.querySelector('b')!.textContent = String(Math.round(r.score));
+      row.querySelectorAll<HTMLElement>('i').forEach((bar, s) => (bar.style.width = `${r.parts[s]}%`));
+    });
+    // Once the drag settles, tell screen readers the new positions and who is on top.
+    clearTimeout(timer);
+    timer = window.setTimeout(() => {
+      ranked.forEach((r) => (rows[r.index].ariaPosInSet = String(ranked.indexOf(r) + 1)));
+      status.textContent = `Calls to make: ${ranked.slice(0, CALLS).map((r) => PROSPECTS[r.index].name).join(', ')}.`;
+    }, 500);
+  };
+  list.classList.add('ready');
+  inputs.forEach((i) => i.addEventListener('input', show));
+  fig.querySelector('[data-reset]')!.addEventListener('click', () => {
+    inputs.forEach((i) => (i.value = '50'));
+    show();
+  });
+  if (inputs.some((i) => i.value !== '50')) show();
+</script>
+
+<style>
+  figure { min-width: 0; }
+  .layout { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--s4) var(--s6); align-items: start; }
+  fieldset { border: 0; padding: 0; display: grid; gap: var(--s3); min-width: 0; justify-items: start; }
+  legend { color: var(--navy); font-weight: 700; font-size: var(--title-s); line-height: 1.2; padding: 0; margin-bottom: var(--s3); }
+  .signal { width: 100%; }
+  label { display: flex; align-items: center; gap: var(--s1); font-weight: 500; color: var(--navy); }
+  .key { width: 0.875rem; height: 0.875rem; border-radius: 2px; }
+  .s0 { background: var(--blue); }
+  .s1 { background: var(--cyan); }
+  .s2 { background: var(--border); }
+  ol { --row: 3rem; position: relative; background: var(--white); border: 1px solid var(--border); border-radius: var(--r-card); overflow: hidden; }
+  li { display: grid; grid-template-columns: 1.75rem minmax(0, 14rem) minmax(0, 1fr) 2rem; gap: var(--s2); align-items: center; height: var(--row); padding-inline: var(--s3); line-height: 1; }
+  ol.ready { height: calc(var(--rows) * var(--row) + 2px); }
+  ol.ready li { position: absolute; inset: 0 0 auto; transform: translateY(calc(var(--at) * var(--row))); transition: transform var(--slow); }
+  ol.ready::after { content: ''; position: absolute; inset: calc(5 * var(--row)) 0 auto; border-top: 2px solid var(--navy); }
+  .rank { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border-radius: 50%; font-variant-numeric: tabular-nums; }
+  .first .rank { background: var(--yellow); }
+  .name { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-block: 0.25rem; }
+  .score { text-align: right; font-variant-numeric: tabular-nums; }
+  b { font-weight: inherit; color: inherit; }
+  .call .name, .call .rank, .call .score { color: var(--navy); font-weight: 500; }
+  .bar { display: flex; gap: 2px; height: 0.75rem; }
+  .bar i { transition: width var(--fast); }
+  li:not(.call) .bar { opacity: 0.45; }
+  @media (max-width: 60rem) { .layout { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 40rem) {
+    ol { --row: 3.75rem; }
+    li { grid-template-columns: 1.75rem minmax(0, 1fr) 2rem; gap: 0.25rem var(--s1); align-content: center; padding-inline: var(--s2); }
+    .rank { grid-area: 1 / 1; }
+    .name { grid-area: 1 / 2; }
+    .score { grid-area: 1 / 3; }
+    .bar { grid-area: 2 / 2 / 3 / 4; height: 0.5rem; }
+  }
+</style>

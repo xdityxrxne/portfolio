@@ -1,0 +1,87 @@
+---
+/** Simulated hex map that applies Weather Sync's published trigger rules. */
+import { buildDistricts, HEX, HOURS } from '../lib/weather';
+const { districts, width, height } = buildDistricts();
+const START = 3;
+const hex = Array.from({ length: 6 }, (_, i) => {
+  const a = (Math.PI / 180) * (60 * i - 30);
+  return `${(Math.cos(a) * (HEX - 1.5)).toFixed(1)},${(Math.sin(a) * (HEX - 1.5)).toFixed(1)}`;
+}).join(' ');
+const steps = HOURS.map((h, i) => ({
+  time: `${String(h).padStart(2, '0')}:00`,
+  creatives: districts.map((d) => d.states[i].creative[0]).join(''),
+  tips: districts.map((d) => `${d.states[i].temp}°C, ${d.states[i].sky.toLowerCase()}`),
+}));
+const count = (c: string) => [...steps[START].creatives].filter((x) => x === c).length;
+---
+<figure id="weather-map" data-steps={JSON.stringify(steps)}>
+  <div class="map">
+    <svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label="Map of simulated postcode districts showing which ad each one is running. Totals are listed below.">
+      {districts.map((d, i) => (
+        <g transform={`translate(${d.x.toFixed(1)} ${d.y.toFixed(1)})`} data-c={steps[START].creatives[i]}>
+          <title>{steps[START].tips[i]}</title>
+          <polygon points={hex} />
+          <circle r="5" />
+          <path d="M-6.5 5L-3.5-5M-1.5 5L1.5-5M3.5 5L6.5-5" />
+        </g>
+      ))}
+    </svg>
+  </div>
+  <div class="panel">
+    <label for="weather-time">Weather update at <output for="weather-time">{steps[START].time}</output></label>
+    <input id="weather-time" type="range" min="0" max={HOURS.length - 1} value={START} step="1" aria-valuetext={steps[START].time} />
+    <ul aria-live="polite">
+      <li data-c="s"><span class="key"></span><span><b data-n="s">{count('s')}</b> districts run the sunshine ad</span></li>
+      <li data-c="r"><span class="key"></span><span><b data-n="r">{count('r')}</b> run the light-rain ad</span></li>
+      <li data-c="o"><span class="key"></span><span><b data-n="o">{count('o')}</b> run nothing</span></li>
+    </ul>
+  </div>
+  <figcaption class="caption">Simulated weather over made-up districts, using the campaign’s published triggers: sunny and above 16°C, or light rain. Districts that are cloudy, cold or in heavy rain run nothing.</figcaption>
+</figure>
+
+<script>
+  const fig = document.getElementById('weather-map')!;
+  const steps: { time: string; creatives: string; tips: string[] }[] = JSON.parse(fig.dataset.steps!);
+  const input = fig.querySelector('input')!;
+  const cells = fig.querySelectorAll<SVGGElement>('svg g');
+  const show = () => {
+    const step = steps[Number(input.value)];
+    cells.forEach((g, i) => {
+      g.dataset.c = step.creatives[i];
+      g.querySelector('title')!.textContent = step.tips[i];
+    });
+    fig.querySelector('output')!.textContent = step.time;
+    input.setAttribute('aria-valuetext', step.time);
+    fig.querySelectorAll<HTMLElement>('[data-n]').forEach((b) => {
+      b.textContent = String([...step.creatives].filter((c) => c === b.dataset.n).length);
+    });
+  };
+  input.addEventListener('input', show);
+  show();
+</script>
+
+<style>
+  figure { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s3) var(--s6); min-width: 0; align-items: center; }
+  .map { background: var(--white); border: 1px solid var(--border); border-radius: var(--r-card); padding: var(--s3); }
+  svg { width: 100%; height: auto; }
+  polygon { fill: var(--border); transition: fill var(--slow); }
+  g circle, g path { opacity: 0; transition: opacity var(--slow); pointer-events: none; }
+  g circle { fill: var(--navy); }
+  g path { stroke: var(--white); stroke-width: 2; stroke-linecap: round; fill: none; }
+  g[data-c='s'] polygon { fill: var(--cyan); }
+  g[data-c='s'] circle { opacity: 1; }
+  g[data-c='r'] polygon { fill: var(--blue); }
+  g[data-c='r'] path { opacity: 1; }
+  g:hover polygon { stroke: var(--navy); stroke-width: 2; }
+  label { display: block; font-weight: 700; color: var(--navy); font-size: var(--title-s); line-height: 1.2; }
+  output { font-variant-numeric: tabular-nums; }
+  ul { display: grid; gap: var(--s1); margin-top: var(--s2); }
+  li { display: flex; align-items: center; gap: var(--s1); }
+  li b { font-variant-numeric: tabular-nums; }
+  .key { flex: none; width: 0.875rem; height: 0.875rem; border-radius: 2px; background: var(--border); }
+  li[data-c='s'] .key { background: var(--cyan); }
+  li[data-c='r'] .key { background: var(--blue); }
+  figcaption { grid-column: 1 / -1; max-width: 65ch; }
+  @media (max-width: 60rem) { figure { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 40rem) { .map { padding: var(--s2); } }
+</style>

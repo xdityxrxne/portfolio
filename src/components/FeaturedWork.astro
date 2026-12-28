@@ -1,0 +1,21 @@
+---
+import type { ImageMetadata } from 'astro';
+import { projects } from '../data/site';
+import FeaturedProject from './FeaturedProject.astro';
+import ProjectCard from './ProjectCard.astro';
+const shots = import.meta.glob<{ default: ImageMetadata }>('../assets/shots/*.png', { eager: true });
+const shot = (slug: string) => shots[`../assets/shots/${slug}.png`]?.default;
+const [first, ...rest] = projects;
+---
+<section class="section" id="work">
+  <div class="wrap">
+    <h2>Featured projects</h2>
+    <FeaturedProject project={first} shot={shot(first.slug)} />
+    <ul class="grid">{rest.map((p) => <li><ProjectCard project={p} shot={shot(p.slug)} /></li>)}</ul>
+  </div>
+</section>
+<style>
+  ul { margin-top: var(--s4); row-gap: var(--s3); }
+  li { grid-column: span 4; }
+  @media (max-width: 60rem) { li { grid-column: 1 / -1; } }
+</style>

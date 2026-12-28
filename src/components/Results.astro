@@ -1,0 +1,16 @@
+---
+import { results } from '../data/site';
+---
+<section class="navy section" aria-labelledby="results-title">
+  <div class="wrap">
+    <h2 id="results-title">Results from my work at MiQ</h2>
+    <ul class="grid">{results.map((r) => <li><strong>{r.figure}</strong><p>{r.text}</p></li>)}</ul>
+  </div>
+</section>
+<style>
+  li { grid-column: span 3; }
+  strong { display: block; font-size: var(--section); line-height: 1.1; letter-spacing: -0.02em; margin-bottom: var(--s1); }
+  ul { row-gap: var(--s4); }
+  @media (max-width: 56rem) { li { grid-column: span 6; } }
+  @media (max-width: 30rem) { li { grid-column: 1 / -1; } }
+</style>

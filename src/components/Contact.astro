@@ -1,0 +1,64 @@
+---
+import { site } from '../data/site';
+import Curve from './Curve.astro';
+---
+<section class="section pale" id="contact">
+  <div class="wrap grid layout">
+    <div class="about">
+      <h2>About me</h2>
+      <p>I started in electronics and robotics. As president of my university’s robotics club I ran a two-day workshop where 200 school students built robots that steer around obstacles.</p>
+      <p>Now I work where models meet media budgets. The lesson I keep coming back to is that a model is only as good as what someone can do with it.</p>
+    </div>
+    <div class="reach">
+      <h2>Hiring for data science or applied AI?</h2>
+      {site.email ? (
+        <Fragment>
+          <p>Email is the quickest way to reach me.</p>
+          <p class="email"><a href={`mailto:${site.email}`}>{site.email}</a><button type="button" class="button" data-copy={site.email}>Copy email</button></p>
+        </Fragment>
+      ) : (
+        <Fragment>
+          <p>I’m based in Bangalore. LinkedIn is the quickest way to reach me.</p>
+          <p><a class="button primary" href={site.linkedin}>Message me on LinkedIn</a></p>
+        </Fragment>
+      )}
+      <ul>
+        {site.email && <li><a class="text-link" href={site.linkedin}>LinkedIn</a></li>}
+        <li><a class="text-link" href={site.github}>GitHub</a></li>
+        <li><a class="text-link" href={site.medium}>Medium</a></li>
+        <li><a class="text-link" href={site.resume}>Résumé (PDF)</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="plot"><Curve at={0.62} /></div>
+</section>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>('[data-copy]');
+  let reset = 0;
+  button?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(button.dataset.copy!);
+      button.textContent = 'Email copied';
+    } catch {
+      button.textContent = 'Select it to copy';
+    }
+    clearTimeout(reset);
+    reset = window.setTimeout(() => (button.textContent = 'Copy email'), 2500);
+  });
+</script>
+
+<style>
+  section { position: relative; overflow: hidden; padding-bottom: 0; }
+  .layout { position: relative; }
+  .about { grid-column: 1 / 6; }
+  .reach { grid-column: 7 / 13; }
+  .about, .reach { display: grid; gap: var(--s2); align-content: start; }
+  .section h2 { font-size: var(--title); line-height: 1.15; margin-bottom: 0; }
+  .email { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); }
+  .email .button { min-width: 10rem; }
+  ul { display: flex; flex-wrap: wrap; gap: 0 var(--s3); }
+  .plot { height: 11rem; margin-top: var(--s5); }
+  .plot :global(.curve) { height: 100%; }
+  @media (max-width: 56rem) { .about, .reach { grid-column: 1 / -1; } .reach { margin-top: var(--s5); } .plot { height: 7rem; margin-top: var(--s4); } }
+</style>

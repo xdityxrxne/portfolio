@@ -1,0 +1,27 @@
+---
+import CaseStudy from '../../layouts/CaseStudy.astro';
+import ValueModel from '../../components/ValueModel.astro';
+---
+<CaseStudy
+  slug="customer-lifetime-value"
+  facts={[['Role', 'Designed and built it myself'], ['Context', 'A global hotel group'], ['Methods', 'BG/NBD and Gamma-Gamma'], ['Status', 'Launched']]}
+  steps={['Stay history', 'Return rate, from BG/NBD', 'Spend per stay, from Gamma-Gamma', 'Guest value', 'Reward, win back or save']}
+  stepsLabel="From stay history to a decision for each guest"
+>
+  <Fragment slot="story">
+    <div>
+      <h2>The decision</h2>
+      <p>Which guests deserve loyalty perks, a win-back offer or more marketing spend? Past spend is a poor guide, because the biggest spenders may already have left.</p>
+    </div>
+    <div>
+      <h2>What I built</h2>
+      <p>Two models working together. One predicts how often each guest will come back, the other what they’ll spend per stay. Multiplied, they give each guest a future value and the team a clear action.</p>
+    </div>
+  </Fragment>
+  <ValueModel slot="demo" />
+  <Fragment slot="notes">
+    <div><h2>How the demo is tested</h2><p>The models learn from two years of stays. They’re then scored on the following year, which they never saw, against a simple ranking by past spend.</p></div>
+    <div><h2>Limits</h2><p>BG/NBD assumes a guest keeps a steady rhythm until they stop. Strong seasons or one-off events can break that.</p></div>
+    <div><h2>What I’d do next</h2><p>Add season and trip type, and test each offer against a control group to prove it changes behaviour.</p></div>
+  </Fragment>
+</CaseStudy>
