@@ -19,6 +19,7 @@ export const nav = [
   { href: '#education', label: 'Education' },
   { href: '#research', label: 'Research' },
   { href: '#writing', label: 'Writing' },
+  { href: 'outside-work/', label: 'Outside work' },
   { href: '#contact', label: 'Contact' },
 ];
 

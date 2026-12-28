@@ -46,3 +46,11 @@ describe('prospect ranking prototype', () => {
   it('treats all-zero weights as equal weights', () => expect(rankProspects([0, 0, 0])).toEqual(rankProspects([50, 50, 50])));
   it('changes the order when priorities change', () => expect(rankProspects([90, 20, 20]).map((r) => r.index)).not.toEqual(rankProspects([20, 90, 20]).map((r) => r.index)));
 });
+
+describe('tabla', () => {
+  it('writes teentaal as 16 playable beats in four groups', async () => {
+    const { STROKES, TEENTAAL } = await import('../src/lib/tabla');
+    expect(TEENTAAL.map((b) => b.length)).toEqual([4, 4, 4, 4]);
+    expect(TEENTAAL.flat().every((b) => STROKES[b]?.length)).toBe(true);
+  });
+});

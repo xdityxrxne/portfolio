@@ -18,6 +18,7 @@ Needs Node 22.23.4 or newer.
 
 - `src/data/site.ts` holds results, project cards, experience, education, research, awards, writing, skills and links.
 - `src/pages/work/*.astro` holds the case studies.
+- `src/pages/outside-work.astro` holds the personal page. Its photos are in `src/assets/life`.
 - `src/styles/global.css` holds every colour, as CSS variables.
 - `public/Resume_Aditya_Rane.pdf` is the résumé. Replace the file and keep the name.
 - `PUBLIC_CONTACT_EMAIL` sets the contact email. Put it in `.env` locally and in Vercel under

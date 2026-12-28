@@ -4,11 +4,11 @@ import { nav, site } from '../data/site';
 <header>
   <div class="wrap bar">
     <a class="name" href="/">Aditya Rane</a>
-    <nav aria-label="Main" class="wide">{nav.map((n) => <a href={`/${n.href}`}>{n.label}</a>)}</nav>
+    <nav aria-label="Main" class="wide">{nav.map((n) => <a href={`/${n.href}`} aria-current={Astro.url.pathname === `/${n.href}` ? 'page' : undefined}>{n.label}</a>)}</nav>
     <a class="resume" href={site.resume}>Résumé</a>
     <details>
       <summary>Menu</summary>
-      <nav aria-label="Main">{nav.map((n) => <a href={`/${n.href}`}>{n.label}</a>)}</nav>
+      <nav aria-label="Main">{nav.map((n) => <a href={`/${n.href}`} aria-current={Astro.url.pathname === `/${n.href}` ? 'page' : undefined}>{n.label}</a>)}</nav>
     </details>
   </div>
 </header>
@@ -30,7 +30,7 @@ import { nav, site } from '../data/site';
     { root: document, rootMargin: '-45% 0px -54% 0px' },
   );
   links.forEach((a) => {
-    const target = document.querySelector(a.hash);
+    const target = a.hash && document.querySelector(a.hash);
     if (target) watch.observe(target);
   });
   document.addEventListener('keydown', (e) => {
@@ -40,10 +40,10 @@ import { nav, site } from '../data/site';
 <style>
   header { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 1px solid var(--border); }
   .bar { display: flex; align-items: center; min-height: 4.5rem; }
-  a, summary { color: var(--navy); font-weight: 500; text-decoration: none; display: flex; align-items: center; min-height: 2.75rem; transition: color var(--fast); }
+  a, summary { color: var(--navy); font-weight: 500; text-decoration: none; white-space: nowrap; display: flex; align-items: center; min-height: 2.75rem; transition: color var(--fast); }
   a:hover, summary:hover { color: var(--blue); }
   a:active { color: var(--navy); }
-  .wide [aria-current] { color: var(--blue); }
+  nav [aria-current] { color: var(--blue); }
   .name { font-weight: 700; margin-right: auto; }
   .wide { display: flex; gap: var(--s4); }
   .resume { color: var(--blue); margin-left: var(--s5); }
@@ -52,5 +52,6 @@ import { nav, site } from '../data/site';
   summary { list-style: none; cursor: pointer; }
   summary::-webkit-details-marker { display: none; }
   details nav { position: absolute; right: 0; top: calc(100% + var(--s1)); width: 14rem; padding: var(--s1) var(--s2); background: var(--white); border: 1px solid var(--border); border-radius: var(--r-card); }
-  @media (max-width: 56rem) { .wide { display: none; } details { display: block; } .resume { margin-left: 0; } }
+  @media (max-width: 72rem) { .wide { gap: var(--s3); } .resume { margin-left: var(--s4); } }
+  @media (max-width: 60rem) { .wide { display: none; } details { display: block; } .resume { margin-left: 0; } }
 </style>

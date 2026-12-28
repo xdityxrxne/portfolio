@@ -1,0 +1,55 @@
+---
+/** A playable tabla. Sound and timing live in src/scripts/tabla.ts. */
+import { TEENTAAL } from '../lib/tabla';
+---
+<div id="tabla">
+  <div class="drums">
+    <button type="button" data-drum="ge ke" aria-label="Left drum, the bayan">
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <circle class="shell" cx="120" cy="120" r="118" />
+        <g data-zone="ge"><circle class="skin" cx="120" cy="120" r="104" /><circle class="rim" cx="120" cy="120" r="88" /></g>
+        <g data-zone="ke"><circle class="syahi" cx="138" cy="106" r="38" /></g>
+      </svg>
+    </button>
+    <button type="button" data-drum="na tin" aria-label="Right drum, the dayan">
+      <svg viewBox="0 0 240 240" aria-hidden="true">
+        <circle class="shell right" cx="120" cy="120" r="118" />
+        <g data-zone="na"><circle class="skin" cx="120" cy="120" r="102" /><circle class="rim" cx="120" cy="120" r="82" /></g>
+        <g data-zone="tin"><circle class="syahi" cx="120" cy="120" r="48" /></g>
+      </svg>
+    </button>
+  </div>
+  <div class="cycle">
+    <button type="button" class="button" data-play>Play teentaal</button>
+    <ol aria-label="Teentaal, 16 beats in four groups">
+      {TEENTAAL.map((bar) => <li><ol>{bar.map((b) => <li data-beat>{b}</li>)}</ol></li>)}
+    </ol>
+  </div>
+</div>
+
+<script>
+  import '../scripts/tabla';
+</script>
+
+<style>
+  #tabla { min-width: 0; }
+  .drums { display: grid; grid-template-columns: 1fr 0.78fr; gap: var(--s3); align-items: end; }
+  .drums button { border: 0; padding: 0; background: none; border-radius: 50%; cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  svg { width: 100%; height: auto; }
+  .shell { fill: var(--blue); }
+  .shell.right { fill: var(--cyan); }
+  .skin { fill: var(--white); }
+  .rim { fill: var(--pale); stroke: var(--border); stroke-width: 2; }
+  .syahi { fill: var(--slate); }
+  g circle { transition: fill var(--fast); }
+  button:hover .rim { stroke: var(--blue); }
+  .hit .skin, .hit .rim { fill: var(--border); }
+  .hit .syahi { fill: var(--blue); }
+  .cycle { display: grid; gap: var(--s3); justify-items: start; margin-top: var(--s4); }
+  .cycle .button { min-width: 10rem; }
+  .cycle > ol { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2) var(--s3); width: 100%; }
+  .cycle > ol > li { border-top: 1px solid var(--slate); padding-top: var(--s1); }
+  .cycle ol ol { display: flex; justify-content: space-between; }
+  [data-beat] { font-size: var(--caption); line-height: 1; padding: var(--s1) 0.3rem; border-radius: var(--r-control); }
+  [data-beat].on { background: var(--yellow); color: var(--navy); font-weight: 500; }
+</style>
