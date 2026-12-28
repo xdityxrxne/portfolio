@@ -1,25 +1,25 @@
 ---
 import { Image } from 'astro:assets';
-import photo from '../assets/life/workshop-title.jpg';
+import photo from '../assets/life/live-lesson.jpg';
 ---
 <section class="section pale" id="outside">
   <div class="wrap grid">
-    <Image src={photo} alt="Aditya smiling beside a screen that says Robotics Program in Marathi." widths={[298, 596]} sizes="280px" loading="lazy" />
+    <Image src={photo} alt="A classroom screen showing Aditya teaching electronics over live video, with slides in Gujarati." widths={[480, 930]} sizes="(max-width: 48rem) 94vw, 470px" loading="lazy" />
     <div>
       <h2>Outside work, I&nbsp;drum, lift and teach.</h2>
-      <p>I play the tabla, I love the gym, and I’ve taught government school students to build robots.</p>
+      <p>I play the tabla, I love the gym, and I teach robotics to government school students.</p>
       <a class="button" href="/outside-work/">Meet me outside work</a>
     </div>
   </div>
 </section>
 <style>
   .grid { align-items: center; }
-  .grid > :global(img) { grid-column: 1 / 4; width: 100%; height: auto; border-radius: var(--r-card); border: 1px solid var(--border); }
-  .grid > div { grid-column: 5 / 12; }
+  .grid > :global(img) { grid-column: 1 / 6; width: 100%; height: auto; border-radius: var(--r-card); border: 1px solid var(--border); }
+  .grid > div { grid-column: 7 / 13; }
   .section h2 { margin-bottom: var(--s2); }
   .button { margin-top: var(--s4); }
   @media (max-width: 48rem) {
-    .grid > :global(img) { grid-column: 1 / 9; }
+    .grid > :global(img) { grid-column: 1 / -1; }
     .grid > div { grid-column: 1 / -1; margin-top: var(--s3); }
     .button { margin-top: var(--s3); }
   }

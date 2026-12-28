@@ -155,6 +155,7 @@ export const research = [
 export const awards = [
   { title: 'Gamechanger Award, MiQ', detail: 'Annual award for innovation and performance', year: '2025' },
   { title: 'Impact Award, MiQ', detail: 'Individual and team awards, second quarter', year: '2025' },
+  { title: 'First rank, B.Tech Electronics and Telecommunication', detail: 'Certificate of Merit, Symbiosis International University', year: '2024' },
   { title: 'Impact Award, MiQ', detail: 'Individual award, fourth quarter', year: '2024' },
   { title: 'First place, FlytBase Hackathon', detail: 'Mission Ctrl challenge', year: '2023' },
   { title: 'Fourth in India, National Computer Vision Hackathon', detail: 'Real-time crowd management and customer analytics, in a team of three', year: '2023' },

@@ -1,6 +1,4 @@
 ---
-import { Image } from 'astro:assets';
-import trophy from '../assets/miq-gamechanger-2025.jpg';
 import { awards, research } from '../data/site';
 ---
 <section class="section pale" id="research">
@@ -21,10 +19,6 @@ import { awards, research } from '../data/site';
         <ul>{awards.map((a) => (
           <li><p class="title">{a.title}</p><p class="caption">{a.detail}</p><p class="year caption">{a.year}</p></li>
         ))}</ul>
-        <figure>
-          <Image src={trophy} alt="The 2025 MiQ Gamechanger Award trophy, engraved with Aditya Rane’s name, held in one hand." widths={[160, 320]} sizes="128px" loading="lazy" />
-          <figcaption class="caption">The 2025 Gamechanger Award</figcaption>
-        </figure>
       </div>
     </div>
   </div>
@@ -39,7 +33,5 @@ import { awards, research } from '../data/site';
   .caption { margin-top: 0.25rem; text-wrap: balance; }
   .awards li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--s2); }
   .awards .year { grid-area: 1 / 2; font-variant-numeric: tabular-nums; line-height: 1.8; margin: 0; }
-  figure { display: flex; align-items: end; gap: var(--s2); margin-top: var(--s3); }
-  figure :global(img) { width: 8rem; height: 8rem; object-fit: cover; object-position: 50% 82%; border-radius: var(--r-card); border: 1px solid var(--border); }
   @media (max-width: 56rem) { .papers, .awards { grid-column: 1 / -1; } .awards { margin-top: var(--s5); } }
 </style>
