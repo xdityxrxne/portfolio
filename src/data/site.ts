@@ -10,6 +10,7 @@ export const site = {
   linkedin: 'https://www.linkedin.com/in/aditya-rane-802098140/',
   github: 'https://github.com/xdityxrxne',
   medium: 'https://medium.com/@adityarane_',
+  gym: 'https://www.instagram.com/liftwithrane/',
   resume: '/Resume_Aditya_Rane.pdf',
 };
 

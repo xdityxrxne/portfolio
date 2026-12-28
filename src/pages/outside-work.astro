@@ -6,6 +6,8 @@ import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import Tabla from '../components/Tabla.astro';
 import Video from '../components/Video.astro';
+import gym from '../assets/life/gym.jpg';
+import resq from '../assets/life/resq-certificate.png';
 import film from '../assets/life/tabla-video.jpg';
 import classroom from '../assets/life/workshop-class.jpg';
 import cars from '../assets/life/robot-cars.jpg';
@@ -54,15 +56,20 @@ import { site, tablaVideo } from '../data/site';
     </section>
 
     <section class="section pale" id="more">
-      <div class="wrap grid pair">
+      <div class="wrap grid gym">
+        <Image src={gym} alt="Aditya taking a mirror photo in the gym, wearing a black T-shirt." widths={[380, 666]} sizes="(max-width: 48rem) 94vw, 380px" loading="lazy" />
         <div>
           <h2>I love the gym</h2>
           <p>Slow, steady, measurable progress. Of course a data person loves working out.</p>
+          <a class="button" href={site.gym}>@liftwithrane on Instagram</a>
         </div>
+      </div>
+      <div class="wrap grid dogs">
         <div>
           <h2>I got over my fear of dogs</h2>
-          <p>I volunteered with RESQ Charitable Trust for seven months in 2022 and 2023, making shelters for dogs and spreading the word about rabies.</p>
+          <p>In 2022 I spent 30 hours volunteering with RESQ Charitable Trust in Pune, helping with rescues, rehabilitation and animal care.</p>
         </div>
+        <Image src={resq} alt="Certificate of Volunteering from RESQ Charitable Trust, 23 October 2022, naming Aditya Rane for 30 hours from July to October 2022." widths={[480, 960]} sizes="(max-width: 60rem) 94vw, 570px" loading="lazy" />
       </div>
     </section>
 
@@ -98,8 +105,16 @@ import { site, tablaVideo } from '../data/site';
   .photos :global(img) { width: 100%; height: 15rem; object-fit: cover; border-radius: var(--r-card); border: 1px solid var(--border); }
   .photos :global(.a) { object-position: 0 20%; }
   .photos :global(.c) { object-position: 50% 0; }
-  .pair > div { grid-column: span 6; padding-right: var(--s5); }
-  .section.pale h2, .close h2 { font-size: var(--title); line-height: 1.15; margin-bottom: var(--s2); }
+  .gym, .dogs { align-items: center; }
+  .gym > :global(img), .dogs > :global(img) { width: 100%; height: auto; border-radius: var(--r-card); border: 1px solid var(--border); }
+  .gym > :global(img) { grid-column: 1 / 5; }
+  .gym > div { grid-column: 6 / 12; }
+  .gym .button { margin-top: var(--s4); }
+  .dogs { margin-top: var(--s7); }
+  .dogs > div { grid-column: 1 / 6; }
+  .dogs > :global(img) { grid-column: 7 / 13; }
+  .section.pale h2 { margin-bottom: var(--s2); }
+  .close h2 { font-size: var(--title); line-height: 1.15; margin-bottom: var(--s2); }
   .close { padding-top: var(--pad); overflow: hidden; }
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-top: var(--s3); }
   .plot { height: 11rem; margin-top: var(--s5); }
@@ -109,8 +124,10 @@ import { site, tablaVideo } from '../data/site';
     .photos { grid-template-columns: 1.82fr 0.9fr; gap: var(--s2); margin-top: var(--s4); }
     .photos :global(img) { height: clamp(7.5rem, 34vw, 16rem); }
     .photos :global(.a) { grid-column: 1 / -1; height: auto; aspect-ratio: 2.2; }
-    .pair { row-gap: var(--s5); }
-    .pair > div { grid-column: 1 / -1; padding-right: 0; }
+    .gym > :global(img), .gym > div, .dogs > div, .dogs > :global(img) { grid-column: 1 / -1; }
+    .gym > div, .dogs > :global(img) { margin-top: var(--s3); }
+    .gym .button { margin-top: var(--s3); }
+    .dogs { margin-top: var(--s6); }
     .plot { height: 7rem; }
   }
 </style>
