@@ -23,6 +23,9 @@ export const nav = [
   { href: '#contact', label: 'Contact' },
 ];
 
+/** Aditya playing teentaal. Only the id is needed: the player loads when someone presses play. */
+export const tablaVideo = 'K7FE8jjoIFU';
+
 export const links = {
   guide: 'https://medium.com/@adityarane_/the-complete-guide-to-commerce-audience-clustering-6fea0ed5d993',
   part1: 'https://medium.com/@adityarane_/the-five-lenses-designing-a-behavioural-feature-space-for-single-brand-audience-segmentation-45a0b6644d7f',
