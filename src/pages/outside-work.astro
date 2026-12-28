@@ -42,24 +42,26 @@ import { site, tablaVideo } from '../data/site';
 
     <section class="section" id="teaching">
       <div class="wrap">
-        <div class="grid intro">
-          <h2>I teach kids to build robots</h2>
-          <p>In December 2026 I taught Arduino to government school classes over live video, with Gujarati slides, worksheets and live translation.</p>
+        <div class="grid row">
+          <div class="text">
+            <h2>I teach kids to build robots</h2>
+            <p>In December 2026 I taught Arduino to government school classes over live video, with Gujarati slides, worksheets and live translation.</p>
+          </div>
+          <Image class="wide" src={lesson} alt="Aditya teaching on a classroom screen beside a Gujarati slide about batteries, wires and LEDs." widths={[512, 1024]} sizes="(max-width: 60rem) 94vw, 670px" loading="lazy" />
         </div>
         <div class="photos">
-          <Image class="wide" src={live} alt="Students in a classroom, seen from behind, watching Aditya explain an Arduino circuit on a big screen." widths={[508, 1015]} sizes="(max-width: 48rem) 94vw, 415px" loading="lazy" />
-          <Image src={live2} alt="Students at their desks, seen from behind, with worksheets while Aditya teaches on a screen." widths={[335, 670]} sizes="(max-width: 48rem) 42vw, 305px" loading="lazy" />
-          <Image src={lesson} alt="Aditya teaching on a classroom screen beside a Gujarati slide about batteries, wires and LEDs." widths={[480, 930]} sizes="(max-width: 48rem) 54vw, 400px" loading="lazy" />
+          <Image src={live} alt="Students in a classroom watching Aditya explain an Arduino circuit on a big screen, with their teacher beside it." widths={[570, 1140]} sizes="(max-width: 40rem) 94vw, (max-width: 60rem) 46vw, 570px" loading="lazy" />
+          <Image src={live2} alt="Students at their desks with worksheets while Aditya teaches on a screen at the front." widths={[570, 1140]} sizes="(max-width: 40rem) 94vw, (max-width: 60rem) 46vw, 570px" loading="lazy" />
         </div>
-        <div class="grid before">
-          <div>
+        <div class="grid row before">
+          <div class="text">
             <h3>Where it started</h3>
             <p>In December 2023 my robotics club ran a two-day workshop with Smile Foundation for 200 government school students. We taught it in Marathi, and they built cars that steer around obstacles.</p>
             <p>I also give students career guidance.</p>
           </div>
-          <div class="pair">
-            <Image src={cars} alt="A row of robot cars with yellow wheels, sensors and loose wires." widths={[495, 990]} sizes="(max-width: 48rem) 62vw, 370px" loading="lazy" />
-            <Image src={robot} alt="Aditya holding a small robot car up in the air." widths={[251, 502]} sizes="(max-width: 48rem) 31vw, 180px" loading="lazy" />
+          <div class="wide pair">
+            <Image src={cars} alt="A row of robot cars with yellow wheels, sensors and loose wires." widths={[552, 1104]} sizes="(max-width: 60rem) 62vw, 425px" loading="lazy" />
+            <Image src={robot} alt="Aditya holding a small robot car up in the air." widths={[284, 568]} sizes="(max-width: 60rem) 31vw, 220px" loading="lazy" />
           </div>
         </div>
       </div>
@@ -67,7 +69,7 @@ import { site, tablaVideo } from '../data/site';
 
     <section class="section pale" id="more">
       <div class="wrap grid gym">
-        <Image src={gym} alt="Aditya taking a mirror photo in the gym, wearing a black T-shirt." widths={[380, 666]} sizes="(max-width: 48rem) 94vw, 380px" loading="lazy" />
+        <Image src={gym} alt="Aditya taking a full-length mirror photo in the gym, with a loaded barbell and weight plates in front." widths={[570, 1064]} sizes="(max-width: 48rem) 94vw, 570px" loading="lazy" />
         <div>
           <h2>I love the gym</h2>
           <p>Slow, steady, measurable progress. Of course a data person loves working out.</p>
@@ -79,7 +81,7 @@ import { site, tablaVideo } from '../data/site';
           <h2>I got over my fear of dogs</h2>
           <p>In 2022 I spent 30 hours volunteering with RESQ Charitable Trust in Pune, helping with rescues, rehabilitation and animal care.</p>
         </div>
-        <Image src={resq} alt="Certificate of Volunteering from RESQ Charitable Trust, 23 October 2022, naming Aditya Rane for 30 hours from July to October 2022." widths={[480, 960]} sizes="(max-width: 60rem) 94vw, 570px" loading="lazy" />
+        <Image src={resq} alt="Certificate of Volunteering from RESQ Charitable Trust, 23 October 2022, naming Aditya Rane for 30 hours from July to October 2022." widths={[570, 1020]} sizes="(max-width: 48rem) 94vw, 570px" loading="lazy" />
       </div>
     </section>
 
@@ -108,22 +110,19 @@ import { site, tablaVideo } from '../data/site';
   .turn, .instrument { margin-top: var(--s7); }
   .turn h3 { margin-bottom: var(--s2); }
   .instrument { grid-column: 7 / 13; min-width: 0; }
-  .intro h2 { grid-column: 1 / 6; margin-bottom: 0; }
-  .intro p { grid-column: 7 / 13; }
-  .photos { display: grid; grid-template-columns: 1.65fr 1.21fr 1.61fr; gap: var(--s3); margin-top: var(--s5); }
-  .photos :global(img), .pair :global(img) { width: 100%; object-fit: cover; border-radius: var(--r-card); border: 1px solid var(--border); }
-  .photos :global(img) { height: 15.5rem; }
-  .before { align-items: center; margin-top: var(--s7); }
-  .before > div:first-child { grid-column: 1 / 6; }
-  .before h3 { margin-bottom: var(--s2); }
-  .before p + p { margin-top: var(--s2); }
-  .pair { grid-column: 7 / 13; display: grid; grid-template-columns: 1.82fr 0.9fr; gap: var(--s3); }
-  .pair :global(img) { height: 13rem; }
-  .pair :global(img:last-child) { object-position: 50% 0; }
-  .gym, .dogs { align-items: center; }
-  .gym > :global(img), .dogs > :global(img) { width: 100%; height: auto; border-radius: var(--r-card); border: 1px solid var(--border); }
-  .gym > :global(img) { grid-column: 1 / 5; }
-  .gym > div { grid-column: 6 / 12; }
+  /* Photos keep their own proportions. Nothing on this page is cropped by the layout. */
+  .row, .gym, .dogs { align-items: center; }
+  .row :global(img), .photos :global(img), .gym > :global(img), .dogs > :global(img) { width: 100%; height: auto; border-radius: var(--r-card); border: 1px solid var(--border); }
+  .row > .text { grid-column: 1 / 6; }
+  .row > :global(.wide) { grid-column: 6 / 13; }
+  .section .row h2 { margin-bottom: var(--s3); }
+  .row h3 { margin-bottom: var(--s2); }
+  .row p + p { margin-top: var(--s2); }
+  .photos { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s3); margin-top: var(--s3); }
+  .before { margin-top: var(--s7); }
+  .pair { display: grid; grid-template-columns: 1.786fr 0.919fr; gap: var(--s3); }
+  .gym > :global(img) { grid-column: 1 / 7; }
+  .gym > div { grid-column: 8 / 13; }
   .gym .button { margin-top: var(--s4); }
   .dogs { margin-top: var(--s7); }
   .dogs > div { grid-column: 1 / 6; }
@@ -134,17 +133,18 @@ import { site, tablaVideo } from '../data/site';
   .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s3); margin-top: var(--s3); }
   .plot { height: 11rem; margin-top: var(--s5); }
   .plot :global(.curve) { height: 100%; }
-  @media (max-width: 60rem) { .words, .film, .instrument, .intro h2, .intro p, .before > div:first-child, .pair { grid-column: 1 / -1; } .film { margin-top: var(--s4); } .turn { margin-top: var(--s6); } .instrument { margin-top: var(--s4); max-width: 36rem; } .intro p, .pair { margin-top: var(--s3); } }
+  @media (max-width: 60rem) { .words, .film, .instrument, .row > .text, .row > :global(.wide) { grid-column: 1 / -1; } .film { margin-top: var(--s4); } .turn { margin-top: var(--s6); } .instrument { margin-top: var(--s4); max-width: 36rem; } .row > :global(.wide) { margin-top: var(--s4); } }
   @media (max-width: 48rem) {
-    .photos { grid-template-columns: 1.21fr 1.61fr; gap: var(--s2); margin-top: var(--s4); }
-    .photos :global(img), .pair :global(img) { height: clamp(7.5rem, 34vw, 16rem); }
-    .photos :global(.wide) { grid-column: 1 / -1; height: auto; aspect-ratio: 1.65; }
+    .photos, .pair { gap: var(--s2); }
+    .photos { margin-top: var(--s2); }
     .before { margin-top: var(--s6); }
-    .pair { gap: var(--s2); }
+    .plot { height: 7rem; }
+  }
+  @media (max-width: 40rem) {
+    .photos { grid-template-columns: 1fr; }
     .gym > :global(img), .gym > div, .dogs > div, .dogs > :global(img) { grid-column: 1 / -1; }
     .gym > div, .dogs > :global(img) { margin-top: var(--s3); }
     .gym .button { margin-top: var(--s3); }
     .dogs { margin-top: var(--s6); }
-    .plot { height: 7rem; }
   }
 </style>
